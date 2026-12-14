@@ -1,0 +1,104 @@
+
+.settings-page {
+  min-height: 100vh;
+  padding: 40px;
+  background: #f4f7fb;
+  color: #1e293b;
+  font-family: Arial, sans-serif;
+}
+
+.settings-page h1 {
+  font-size: 28px;
+  margin: 0 0 30px;
+}
+
+.settings-card {
+  max-width: 650px;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.settings-card h2 {
+  font-size: 21px;
+  margin: 0 0 25px;
+}
+
+.settings-card > div {
+  margin-bottom: 22px;
+}
+
+.settings-card > div:last-child {
+  margin-bottom: 0;
+}
+
+.settings-card label {
+  display: block;
+  margin-bottom: 8px;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.settings-card p {
+  margin: 0;
+  font-size: 16px;
+  color: #1e293b;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .settings-page {
+    padding: 20px;
+  }
+
+  .settings-card {
+    padding: 22px;
+  }
+}
+/* Change Password Button */
+.settings-card button {
+  padding: 11px 20px;
+  background: #172554;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.settings-card button:hover {
+  background: #1e40af;
+}
+
+/* Password Fields */
+.password-field {
+  margin-bottom: 20px;
+}
+
+.password-field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.password-field input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 15px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.password-field input:focus {
+  border-color: #2563eb;
+}
