@@ -4,7 +4,7 @@ import "./Login.css";
 import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import AuthContext from "../../context/AuthContext";
-import axios from "axios";
+import api from "../../api";
 
 
 function Login() {
@@ -21,7 +21,7 @@ const navigate = useNavigate()
   return alert("fill the fields")
  }
 
-const response = await axios.post("http://localhost:5000/api/v1/auth/login", {
+const response = await api.post("/api/v1/auth/login", {
   email,
   password
 })
@@ -35,7 +35,7 @@ if(response.data.status){
   alert(response.data.message)
 }
  } catch (error) {
-  alert(error?.response.data.message || "somthing went wrong")
+  alert(error?.response?.data?.message || "somthing went wrong")
  }
  
  

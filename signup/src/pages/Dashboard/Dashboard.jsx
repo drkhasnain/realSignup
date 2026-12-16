@@ -3,8 +3,7 @@ import "./Dashboard.css";
 import { useContext ,useEffect, useState} from "react";
 import AuthContext from "../../context/AuthContext";
 import { Link } from "react-router-dom";
-import axios from "axios";
-
+import api from "../../api";
 function Dashboard() {  
     const {isLogin, setIsLogin,user,setUser} = useContext(AuthContext)
     const navigate = useNavigate()
@@ -31,8 +30,8 @@ function Dashboard() {
     try {
       const token = localStorage.getItem("token");
 
-      const response = await axios.get(
-        "http://localhost:5000/api/v1/todos/dashboardStats",
+      const response = await api.get(
+        "/api/v1/todos/dashboardStats",
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -62,7 +61,6 @@ if(response.data.status){
           <Link to="/todos" className="nav-link">Todos</Link>
           <Link to="/settings" className="nav-link">Settings</Link>
         </nav>
-        <h1>{isLogin? "Welcome! You are logged in! " : "Please log in!"}</h1>
 {/* <button type="button" onClick={checkStat}>{isLogin ? "Log Out" : "Login"}</button> */}
         <button className="logout-btn"  onClick={dashboardHandler}>Logout</button>
       </aside>
@@ -72,8 +70,7 @@ if(response.data.status){
           <div>
             <h1>{user?.fullName}</h1>
             {/* <h1>{contextApi}</h1> */}
-            <p>Welcome back Hasnain! Here's your overview.</p>
-          </div>
+<p>Welcome back! Here's your overview.</p>          </div>
 
           <div className="user-avatar">{user?.fullName?.slice(0,1).toUpperCase()}</div>
         </header>
@@ -114,7 +111,6 @@ if(response.data.status){
         <section className="activity-card">
           <h2>Recent Activity</h2>
           <p>You successfully logged in to your account.</p>
-          <p>Your dashboard UI is ready to customize.</p>
         </section>
       </main>
     </div>

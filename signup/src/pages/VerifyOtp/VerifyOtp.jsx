@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from "../../api";
 import "./VerifyOtp.css";
 
 const VerifyOtp = () => {
@@ -14,7 +14,7 @@ const VerifyOtp = () => {
 
     const getOtpStatus = async () =>{
 try {
-    const response = await axios.post("http://localhost:5000/api/v1/auth/getOtpStatus", {email})
+    const response = await api.post("/api/v1/auth/getOtpStatus", {email})
     if(response.data.status){
 setResendTimer(response.data.remainingSeconds)    }
 } catch (error) {
@@ -42,7 +42,7 @@ return () => clearInterval(interval)
 }
 try {
 setLoading(true)
-const response = await axios.post("http://localhost:5000/api/v1/auth/verifyOtp",{otp,email})
+const response = await api.post("/api/v1/auth/verifyOtp",{otp,email})
  console.log(response.data)
 if(response.data.status){
     setMessage("your Otp has corccted")
@@ -64,7 +64,7 @@ if(response.data.status){
          if(!email){
         return console.log("no user found")
     }
-    const response = await axios.post("http://localhost:5000/api/v1/auth/resendOtp",{email})
+    const response = await api.post("/api/v1/auth/resendOtp",{email})
 
 if(response.data.status){    
     setMessage(response.data.message)

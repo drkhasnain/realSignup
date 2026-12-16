@@ -3,8 +3,7 @@ import { useState } from "react";
 import "./Signup.css";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
-import axios from "axios"
-
+import api from "../../api";
 function Signup() {
     const navigate = useNavigate()
     const [fullName, setFullName] = useState("")
@@ -53,7 +52,7 @@ if(!passwordPattern.test(password)){
 
     }
 
-    const response = await axios.post("http://localhost:5000/api/v1/auth/signup",signupData)
+    const response = await api.post("/api/v1/auth/signup",signupData)
     console.log(response.data)
   if(response.data.status){
 clearInput()

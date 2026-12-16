@@ -1,6 +1,5 @@
 import { createContext, useState, useEffect } from "react";
-import axios from "axios";
-
+import api from "../api";
 const AuthContext = createContext()
 
 
@@ -23,8 +22,8 @@ useEffect(() => {
   try {
     const token = localStorage.getItem("token");
 
-    const response = await axios.get(
-      "http://localhost:5000/api/v1/auth/getProfile",
+    const response = await api.get(
+      "/api/v1/auth/getProfile",
       {
         headers: {
           Authorization: `Bearer ${token}`

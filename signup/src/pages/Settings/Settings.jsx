@@ -1,8 +1,7 @@
 import "./Settings.css";
 import AuthContext from "../../context/AuthContext";
 import { useContext, useState } from "react";
-import axios from "axios";
-
+import api from "../../api";
 const Settings = () => {
     const [showPasswordForm, setShowPasswordForm] = useState(false)
     const {user} = useContext(AuthContext)
@@ -35,7 +34,7 @@ try {
         newPassword : password.newPassword,
         confirmPassword : password.confirmPassword
     }
-    const response  = await axios.put("http://localhost:5000/api/v1/auth/changePassword", passData, {headers : { Authorization : `Bearer ${localStorage.getItem("token")}` } })
+    const response  = await api.put("/api/v1/auth/changePassword", passData, {headers : { Authorization : `Bearer ${localStorage.getItem("token")}` } })
 if(response.data.status){
 alert("password changed successfully..!")
 setPassword({

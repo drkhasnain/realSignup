@@ -7,13 +7,25 @@ import cors from "cors";
 // dotenv.config()
 
 const app = express()
-const PORT = 5000
+// const PORT = 5000
 app.use(express.json())
 app.use(cors({
-  origin: "http://localhost:5173",
+  origin: process.env.FRONTEND_URL || "http://localhost:5173",
   methods: ["GET", "POST", "PUT", "DELETE"],
   allowedHeaders: ["Content-Type", "Authorization"]
 }))
+app.use(async (req, res, next) => {
+  try {
+    await db()
+    next()
+  } catch (error) {
+    res.status(500).json({
+      status: false,
+      message: "Database connection failed"
+    })
+  }
+})
+
 
 app.use("/api/v1/auth", authRoutes)
 app.use("/api/v1/todos",todoRoutes)
@@ -25,17 +37,22 @@ app.get("/", (req, res)=>{
         })
     })
 
-    try {
-  await db()
+//     try {
+//   await db()
 
-  app.listen(PORT, () => {
-    console.log(`Server is running on ${PORT}`)
+//   app.listen(PORT, () => {
+//     console.log(`Server is running on ${PORT}`)
+//   })
+// } catch (error) {
+//   console.log("Server failed:", error.message)
+// }
+
+
+
+if (process.env.NODE_ENV !== "production") {
+  app.listen(5000, () => {
+    console.log("Server running on port 5000")
   })
-} catch (error) {
-  console.log("Server failed:", error.message)
 }
 
-
-
-
-
+export default app

@@ -1,7 +1,6 @@
-import axios from "axios"
 import { createContext } from "react"
 import { useState, useEffect } from "react"
-
+import api from "../api"
 const TodosContext = createContext()
  
 const TodosProvider = ({children}) =>{
@@ -15,7 +14,7 @@ const TodosProvider = ({children}) =>{
   const getAllTodos = async () =>{
     setTodosError("")
     try {
-      const response = await axios.get("http://localhost:5000/api/v1/todos/getAllTodos",{ headers:{Authorization : `Bearer ${localStorage.getItem("token")}`}})
+      const response = await api.get("/api/v1/todos/getAllTodos",{ headers:{Authorization : `Bearer ${localStorage.getItem("token")}`}})
       if(response.data.status){
         setTodos(response.data.data)
       }
@@ -37,7 +36,7 @@ const todosHandler = async() =>{
 if(!todoTitle.trim() || !todoDesc.trim()){
 return alert("please enter todo and Desc")}
         try {
-          const response = await axios.post("http://localhost:5000/api/v1/todos/createTodo" , {todoTitle,todoDesc}, {headers:{"Content-Type" : "application/json", Authorization: `Bearer ${localStorage.getItem("token")}`}})
+          const response = await api.post("/api/v1/todos/createTodo" , {todoTitle,todoDesc}, {headers:{"Content-Type" : "application/json", Authorization: `Bearer ${localStorage.getItem("token")}`}})
           if(response.data.status){
             console.log("todoCreated")
 setTodos([...todos, response.data.data])
@@ -52,7 +51,7 @@ setTodoDesc("")
       }
     const deleteHandler = async(id) =>{
     try {
-      const response = await axios.delete(`http://localhost:5000/api/v1/todos/deleteTodo/${id}`,{headers:{Authorization : `Bearer ${localStorage.getItem("token")}`}})
+      const response = await api.delete(`/api/v1/todos/deleteTodo/${id}`,{headers:{Authorization : `Bearer ${localStorage.getItem("token")}`}})
       if(response.data.status){
         setTodos((prevTodo)=>{
           return prevTodo.filter((item) =>item._id !== id)
@@ -74,7 +73,7 @@ setTodoDesc("")
       return alert("please fill the fields")
     }
 try {
-    const response = await axios.put(`http://localhost:5000/api/v1/todos/updateTodo/${id}`,{todoTitle, todoDesc}, {headers:{"Content-Type" : "application/json", Authorization:`Bearer ${localStorage.getItem("token")}`}
+    const response = await api.put(`/api/v1/todos/updateTodo/${id}`,{todoTitle, todoDesc}, {headers:{"Content-Type" : "application/json", Authorization:`Bearer ${localStorage.getItem("token")}`}
   })
    if(response.data.status){
    setTodos((prevTodo)=>{
@@ -93,7 +92,7 @@ try {
 const completedHandeler =  async(id) => {
   try {
 
-    const response = await axios.put(`http://localhost:5000/api/v1/todos/completeTodo/${id}`,{}, {headers:{Authorization: `Bearer ${localStorage.getItem("token")}`}})
+    const response = await api.put(`/api/v1/todos/completeTodo/${id}`,{}, {headers:{Authorization: `Bearer ${localStorage.getItem("token")}`}})
     console.log("btn was click", id)
     if(response.data.status){
       setTodos((prevTodo)=>{
@@ -110,7 +109,7 @@ const deletAllHandler = async () =>{
   const result = confirm("Are you sure to Delete All Todos")
   if(!result) return
   try {
-    const response = await axios.delete("http://localhost:5000/api/v1/todos/deleteAllTodos", {headers:{ Authorization : `Bearer ${localStorage.getItem("token")}`}})
+    const response = await api.delete("/api/v1/todos/deleteAllTodos", {headers:{ Authorization : `Bearer ${localStorage.getItem("token")}`}})
     if(response.data.status){
       await getAllTodos()
       alert(`${response.data.deletedCount} todos are deleted successfully`)
